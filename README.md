@@ -1,81 +1,28 @@
-# Playwright Automation Project
+# Playwright API Test Suite — JSONPlaceholder
 
-A comprehensive Playwright test automation project with Page Object Model (POM) pattern.
+AI-assisted test suite built with Playwright and JavaScript, 
+demonstrating prompt-driven test generation and AI-powered triage.
 
-## Project Structure
+## What this tests
+- GET /posts — list shape, length, and schema validation
+- GET /posts/:id — single resource retrieval and field types
+- GET /posts/999 — 404 handling for non-existent resources
+- POST /posts — payload submission and response contract
+- GET /posts/1/comments — nested resource and field-level validation
 
-```
-AI_Agents/
-├── src/
-│   └── pages/
-│       ├── BasePage.ts         # Base page class
-│       └── LoginPage.ts        # Login page object
-├── tests/
-│   ├── example.spec.ts         # Example tests
-│   └── login.spec.ts           # Login page tests
-├── playwright.config.ts        # Playwright configuration
-└── package.json               # Dependencies
-```
+## How it was built
+1. Wrote a scoped prompt specifying endpoint, assertions, and output format
+2. Generated the test file using Claude (claude.ai)
+3. Ran the suite, intentionally introduced failures to verify test integrity
+4. Used structured AI triage prompts to diagnose and fix each failure
+5. Confirmed all 5 tests passing with Playwright HTML report
 
-## Installation
+## What I learned that most people skip
+Tests that only check `body[0]` give false confidence.
+This suite uses a loop to assert the contract holds for every item in 
+the response — not just the first one.
 
-```bash
+## Run it yourself
 npm install
-```
-
-## Running Tests
-
-```bash
-# Run all tests
-npm test
-
-# Run tests in UI mode
-npm run test:ui
-
-# Run tests in headed mode (see browser)
-npm run test:headed
-
-# Debug tests
-npm run test:debug
-
-# Generate tests using codegen
-npm run codegen
-
-# View test report
-npm run report
-```
-
-## Page Object Model Structure
-
-Each page class extends `BasePage` and contains:
-- **Locators**: Element selectors
-- **Page Methods**: Actions specific to that page
-- **Assertions**: Verification methods
-
-Example:
-```typescript
-export class LoginPage extends BasePage {
-  private readonly emailInput = '[data-testid="email"]';
-  
-  async login(email: string, password: string) {
-    await this.page.fill(this.emailInput, email);
-    // ... additional actions
-  }
-}
-```
-
-## Configuration
-
-Edit `playwright.config.ts` to:
-- Change browser configurations
-- Set base URL
-- Configure reporters
-- Add web server setup
-
-## Best Practices
-
-- Use data-testid attributes for element selection
-- Keep page objects focused and single-responsibility
-- Use meaningful test names
-- Organize tests by feature/page
-- Use beforeEach hooks for common setup
+npx playwright install
+npx playwright test --reporter=list
